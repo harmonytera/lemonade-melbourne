@@ -394,12 +394,12 @@
       timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit'
     }).format(new Date(iso));
 
-    const relativeDayTag = (key) => {
+    const relativeDayTag = (key, todayHasTimes) => {
       const todayKey = localDateKey(new Date().toISOString());
       const [y, m, d] = todayKey.split('-').map(Number);
       const tomorrowKey = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
       if (key === todayKey) return ' (Today)';
-      if (key === tomorrowKey) return ' (Tomorrow)';
+      if (key === tomorrowKey && !todayHasTimes) return ' (Tomorrow)';
       return '';
     };
 
@@ -432,7 +432,7 @@
           if (!firstByDate.has(key)) firstByDate.set(key, iso);
         });
         dateSelect.innerHTML = '<option value="">Choose a day</option>' + Array.from(firstByDate.entries())
-          .map(([key, iso]) => `<option value="${key}">${dayLabel(iso)}${relativeDayTag(key)}</option>`)
+          .map(([key, iso]) => `<option value="${key}">${dayLabel(iso)}${relativeDayTag(key, firstByDate.has(localDateKey(new Date().toISOString())))}</option>`)
           .join('');
         dateSelect.disabled = false;
         slotStatus.textContent = 'Times shown are Sydney and Melbourne local time.';
