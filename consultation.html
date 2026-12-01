@@ -435,7 +435,7 @@
           .map(([key, iso]) => `<option value="${key}">${dayLabel(iso)}${relativeDayTag(key, firstByDate.has(localDateKey(new Date().toISOString())))}</option>`)
           .join('');
         dateSelect.disabled = false;
-        slotStatus.textContent = 'Times shown are Sydney and Melbourne local time.';
+        slotStatus.textContent = '';
       } catch (error) {
         availableSlots = [];
         dateSelect.required = false;
